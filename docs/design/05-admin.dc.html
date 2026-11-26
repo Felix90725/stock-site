@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>後台・名詞管理設計稿</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#F5F0E6}
+a{color:#14233A}a:hover{color:#1D4E89}
+label{font-size:14px;font-weight:500}
+input,textarea{font:inherit;padding:12px 14px;border:1px solid #CFC3A8;border-radius:8px;background:#fff;color:#14233A}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans TC', system-ui, sans-serif; color: #14233A; background: #F5F0E6; min-height: 100vh">
+  <header style="max-width: 1160px; margin: 0 auto; padding: 20px 24px">
+    <nav style="background: #fff; border-radius: 999px; padding: 10px 12px 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; box-shadow: 0 1px 0 #D9CDB5">
+      <a href="DesignHome.dc.html" style="font-weight: 700; font-size: 18px; text-decoration: none; display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 50%; background: #1D4E89; display: inline-block"></span>[網站名稱]</a>
+      <div style="display: flex; gap: 6px; flex-grow: 1; font-size: 15px">
+        <a href="DesignHome.dc.html" style="text-decoration: none; padding: 8px 16px; border-radius: 999px">首頁</a>
+        <a href="DesignMarket.dc.html" style="text-decoration: none; padding: 8px 16px; border-radius: 999px">市場排行</a>
+        <a href="DesignTerms.dc.html" style="text-decoration: none; padding: 8px 16px; border-radius: 999px">股市辭典</a>
+      </div>
+      <span style="font-size: 14px; display: flex; gap: 8px; align-items: center"><span style="font-weight: 700; color: #163D6B; padding: 10px 6px">後台</span><a href="DesignLogin.dc.html" style="text-decoration: none; padding: 10px 18px; border-radius: 999px; border: 1px solid #D9CDB5">登出</a></span>
+    </nav>
+  </header>
+
+  <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start">
+  <aside aria-label="後台選單" style="flex: 1 1 200px; max-width: 240px; padding: 48px 16px 24px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; color: #6B6457; letter-spacing: 0.1em; padding: 0 12px 8px">內容管理</span>
+    <a href="DesignAdmin.dc.html" style="padding: 12px; border-radius: 12px; background: #E4ECF6; color: {{accent}}; font-weight: 700; text-decoration: none">股市辭典</a>
+    <span style="padding: 12px; border-radius: 12px; border: 1px dashed #CFC3A8; color: #6B6457; font-size: 14px">之後新增的內容放這裡</span>
+  </aside>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 6px"><h1 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 34px">股市辭典</h1><p style="margin: 0; color: #6B6457">左邊選名詞，右邊編輯；按「新增名詞」會清空右邊表單。</p></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+    <section style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+            <div style="background: #fff; border: 1px solid #D9CDB5; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px">
+          <h2 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px; flex-grow: 1">名詞管理</h2>
+          <button type="button" style="font: inherit; font-size: 14px; font-weight: 700; padding: 10px 16px; border: 0; border-radius: 999px; background: {{accent}}; color: #fff; min-height: 44px">＋ 新增名詞</button>
+        </div>
+        <div style="font-size: 14px; color: #1E5A35; background: #E6F3EB; border-radius: 12px; padding: 10px 12px">已儲存「成交量」</div>
+        <sc-for list="{{items}}" as="t" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EAE3D3">
+            <span style="flex-grow: 1; font-weight: 500">名詞 <span style="font-weight: 400; font-size: 13px; color: #6B6457">・分類</span></span>
+            <span style="font-size: 13px; color: #6B6457">00/00 更新</span>
+            <a href="DesignAdmin.dc.html" style="font-size: 14px; color: {{accent}}">編輯</a>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="flex: 1.4 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+            <form style="background: #fff; border: 1px solid #D9CDB5; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px">新增名詞</h2>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-name">名詞 <span style="color: #A12822">*</span></label><input id="f-name" type="text" placeholder="例：成交量"></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-cat">分類 <span style="color: #A12822">*</span></label>
+          <select id="f-cat" style="font: inherit; padding: 12px 14px; border: 1px solid #CFC3A8; border-radius: 12px; background: #fff; color: #14233A"><option>市場基礎</option><option>基本面</option><option>技術面</option><option>籌碼面</option><option>投資工具</option><option>總體經濟</option></select>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-en">英文</label><input id="f-en" type="text" placeholder="例：Trading Volume"></div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="f-plain">白話解釋 <span style="color: #A12822">*</span></label>
+          <textarea id="f-plain" rows="3" placeholder="零基礎也看得懂的一兩句" style="border-color: #A12822"></textarea>
+          <span style="font-size: 13px; color: #A12822">請填寫白話解釋</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-ex">比喻或例子</label><textarea id="f-ex" rows="3" placeholder="生活化的比喻或實際例子"></textarea></div>
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 4px">
+          <a href="DesignAdmin.dc.html" style="padding: 12px 20px; border: 1px solid #CFC3A8; border-radius: 12px; text-decoration: none">取消</a>
+          <button type="button" style="font: inherit; font-weight: 700; padding: 12px 24px; border: 0; border-radius: 999px; background: {{accent}}; color: #fff; min-height: 48px">儲存</button>
+        </div>
+      </form>
+    </section>
+    </div>
+  </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1D4E89","options":["#1D4E89","#163D6B","#14233A"]},"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1D4E89', items: [1, 2, 3, 4, 5].map((n) => ({ n })) };
+  }
+}
+</script>
+</body>
+</html>

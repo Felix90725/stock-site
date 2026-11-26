@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>股市辭典設計稿</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#F5F0E6}
+a{color:#14233A}a:hover{color:#1D4E89}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans TC', system-ui, sans-serif; color: #14233A; background: #F5F0E6; min-height: 100vh">
+  <header style="max-width: 1160px; margin: 0 auto; padding: 20px 24px">
+    <nav style="background: #fff; border-radius: 999px; padding: 10px 12px 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; box-shadow: 0 1px 0 #D9CDB5">
+      <a href="DesignHome.dc.html" style="font-weight: 700; font-size: 18px; text-decoration: none; display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 50%; background: #1D4E89; display: inline-block"></span>[網站名稱]</a>
+      <div style="display: flex; gap: 6px; flex-grow: 1; font-size: 15px">
+        <a href="DesignHome.dc.html" style="text-decoration: none; padding: 8px 16px; border-radius: 999px">首頁</a>
+        <a href="DesignMarket.dc.html" style="text-decoration: none; padding: 8px 16px; border-radius: 999px">市場排行</a>
+        <a href="DesignTerms.dc.html" style="text-decoration: none; background: #E4ECF6; color: #163D6B; font-weight: 700; padding: 8px 16px; border-radius: 999px">股市辭典</a>
+      </div>
+      <a href="DesignLogin.dc.html" style="font-size: 14px; text-decoration: none; padding: 10px 18px; border-radius: 999px; border: 1px solid #D9CDB5">管理者登入</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 32px">
+    <section style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 32px">
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 40px">股市辭典</h1>
+        <p style="margin: 0; color: #6B6457">零基礎也看得懂的股市名詞・目前收錄 <strong class="num" style="color: #14233A">00</strong> 個</p>
+      </div>
+      <div style="flex: 1 1 340px; max-width: 440px; display: flex; flex-direction: column; gap: 6px">
+        <label for="q" style="font-size: 13px; color: #6B6457">搜尋名詞</label>
+        <div style="display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #CFC3A8; border-radius: 10px; padding: 0 14px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6457" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" placeholder="中文或英文，例如：成交量、ETF" style="font: inherit; border: 0; outline: none; padding: 13px 0; flex-grow: 1; background: transparent; min-width: 0">
+        </div>
+      </div>
+    </section>
+
+    <nav aria-label="名詞分類" style="display: flex; flex-wrap: wrap; gap: 10px">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="7">
+        <a href="DesignTerms.dc.html" style="padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 15px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-weight: {{c.weight}}">{{c.name}} <span style="opacity: 0.7; font-size: 13px">{{c.count}}</span></a>
+      </sc-for>
+    </nav>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+      <section style="flex: 1 1 280px; min-width: 0; background: #fff; border: 1px solid #D9CDB5; border-radius: 20px; overflow: hidden">
+        <div style="padding: 14px 20px; border-bottom: 1px solid #D9CDB5; font-size: 13px; color: #6B6457">全部分類・依加入日期，新的在上面</div>
+        <a href="DesignTerms.dc.html" style="padding: 16px 20px; background: #E4ECF6; border-left: 3px solid {{accent}}; text-decoration: none; display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 700">成交量</span><span style="color: #6B6457; font-size: 13px">市場基礎</span></a>
+        <sc-for list="{{items}}" as="t" hint-placeholder-count="6">
+          <a href="DesignTerms.dc.html" style="padding: 16px 20px 16px 23px; border-top: 1px solid #EAE3D3; text-decoration: none; display: flex; justify-content: space-between; gap: 8px"><span>名詞</span><span style="color: #6B6457; font-size: 13px">分類</span></a>
+        </sc-for>
+      </section>
+
+      <article style="flex: 2 1 480px; min-width: 0; background: #fff; border: 1px solid #D9CDB5; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 28px">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px">
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px">
+            <span style="align-self: flex-start; font-size: 13px; font-weight: 700; color: #4F4129; background: #EFE6D3; padding: 5px 12px; border-radius: 999px">市場基礎</span>
+            <h2 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 40px">成交量</h2>
+            <span style="color: #6B6457; font-size: 16px">Trading Volume</span>
+          </div>
+          <a href="DesignAdmin.dc.html" style="font-size: 14px; padding: 10px 16px; border: 1px solid {{accent}}; color: {{accent}}; border-radius: 999px; text-decoration: none">編輯（登入後顯示）</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; font-weight: 700; color: #6B6457; letter-spacing: 0.08em">白話解釋</span>
+          <p style="margin: 0; font-size: 19px; line-height: 1.8">一天之內，這檔股票總共被買賣了多少張。</p>
+        </div>
+        <div style="background: #EFE6D3; border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; font-weight: 700; color: #4F4129; letter-spacing: 0.08em">比喻或例子</span>
+          <p style="margin: 0; font-size: 16px; line-height: 1.8">像夜市攤位今天的來客數，人越多，代表越多人在關注它。</p>
+        </div>
+        <div style="border-top: 1px solid #EAE3D3; padding-top: 16px; font-size: 13px; color: #6B6457" class="num">加入於 0000-00-00・更新於 0000-00-00</div>
+      </article>
+    </div>
+  </main>
+
+  <footer style="border-top: 1px solid #D9CDB5">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 24px; font-size: 13px; color: #6B6457; display: flex; flex-wrap: wrap; gap: 8px 24px">
+      <span>資料來源：臺灣證券交易所 OpenAPI（上市股票，盤後資料）</span>
+      <span>本站內容為個人學習筆記，非投資建議</span>
+      <a href="DesignHome.dc.html#about" style="color: #6B6457">關於這個網站</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1D4E89","options":["#1D4E89","#163D6B","#14233A"]},"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#1D4E89';
+    const names = ['全部', '市場基礎', '基本面', '技術面', '籌碼面', '投資工具', '總體經濟'];
+    const cats = names.map((name, i) => i === 0
+      ? { name, count: '00', bg: accent, fg: '#fff', border: accent, weight: 700 }
+      : { name, count: '00', bg: '#fff', fg: '#14233A', border: '#D9CDB5', weight: 400 });
+    return { accent, cats, items: [1, 2, 3, 4, 5, 6].map((n) => ({ n })) };
+  }
+}
+</script>
+</body>
+</html>

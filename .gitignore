@@ -1,0 +1,20 @@
+# 密碼、金鑰（絕對不能進 Git）
+.env
+.env.*
+!.env.example
+
+# 自動下載的套件
+node_modules/
+
+# 打包產物
+dist/
+build/
+
+# 系統與編輯器產生的檔案
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Claude Code 本機設定
+.claude/settings.local.json

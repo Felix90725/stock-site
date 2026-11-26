@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>市場排行設計稿</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#F5F0E6}
+a{color:#14233A}a:hover{color:#1D4E89}
+.num{font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:500;color:#6B6457;font-size:13px;padding:10px 12px;border-bottom:1px solid #D9CDB5;white-space:nowrap}
+td{padding:14px 12px;border-bottom:1px solid #EAE3D3;font-size:15px;white-space:nowrap}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans TC', system-ui, sans-serif; color: #14233A; background: #F5F0E6; min-height: 100vh">
+  <header style="max-width: 1160px; margin: 0 auto; padding: 20px 24px">
+    <nav style="background: #fff; border-radius: 999px; padding: 10px 12px 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; box-shadow: 0 1px 0 #D9CDB5">
+      <a href="DesignHome.dc.html" style="font-weight: 700; font-size: 18px; text-decoration: none; display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 50%; background: #1D4E89; display: inline-block"></span>[網站名稱]</a>
+      <div style="display: flex; gap: 6px; flex-grow: 1; font-size: 15px">
+        <a href="DesignHome.dc.html" style="text-decoration: none; padding: 8px 16px; border-radius: 999px">首頁</a>
+        <a href="DesignMarket.dc.html" style="text-decoration: none; background: #E4ECF6; color: #163D6B; font-weight: 700; padding: 8px 16px; border-radius: 999px">市場排行</a>
+        <a href="DesignTerms.dc.html" style="text-decoration: none; padding: 8px 16px; border-radius: 999px">股市辭典</a>
+      </div>
+      <a href="DesignLogin.dc.html" style="font-size: 14px; text-decoration: none; padding: 10px 18px; border-radius: 999px; border: 1px solid #D9CDB5">管理者登入</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 32px">
+    <section style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 32px">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 40px">市場排行</h1>
+        <p style="margin: 0; color: #6B6457">每個交易日收盤後更新・資料來源：臺灣證券交易所</p>
+      </div>
+      <div style="background: #14233A; color: #F5F0E6; border-radius: 16px; padding: 14px 20px; display: flex; gap: 24px; align-items: center">
+        <span style="font-size: 13px; color: #B8BCC6" class="num">0000-00-00 收盤</span>
+        <span>加權指數 <strong class="num">00,000.00</strong> <span style="color: #8FD9A8; font-weight: 700" class="num">▼ 0.00%</span></span>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px">
+      <section style="flex: 1 1 480px; min-width: 0; background: #fff; border: 1px solid #D9CDB5; border-radius: 20px; padding: 24px">
+        <h2 style="margin: 0 0 4px; font-family: 'Noto Sans TC', sans-serif; font-size: 22px">成交量前 5 名</h2>
+        <p style="margin: 0 0 12px; font-size: 13px; color: #6B6457">今天最多人在買賣的股票</p>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse" class="num">
+            <thead><tr><th>#</th><th>股票</th><th>收盤</th><th>漲跌</th><th style="text-align: right">成交量（張）</th></tr></thead>
+            <tbody>
+              <sc-for list="{{vol}}" as="r" hint-placeholder-count="5">
+                <tr><td style="color: #6B6457">{{r.rank}}</td><td><strong>0000</strong> 公司名稱</td><td>00.00</td><td><span style="background: {{r.bg}}; color: {{r.fg}}; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-size: 13px">{{r.chg}}</span></td><td style="text-align: right">000,000</td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="flex: 1 1 480px; min-width: 0; background: #fff; border: 1px solid #D9CDB5; border-radius: 20px; padding: 24px">
+        <h2 style="margin: 0 0 4px; font-family: 'Noto Sans TC', sans-serif; font-size: 22px">漲幅前 5 名</h2>
+        <p style="margin: 0 0 12px; font-size: 13px; color: #6B6457">今天漲最多的股票</p>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse" class="num">
+            <thead><tr><th>#</th><th>股票</th><th>收盤</th><th>漲幅</th><th style="text-align: right">產業</th></tr></thead>
+            <tbody>
+              <sc-for list="{{gain}}" as="r" hint-placeholder-count="5">
+                <tr><td style="color: #6B6457">{{r.rank}}</td><td><strong>0000</strong> 公司名稱</td><td>00.00</td><td><span style="background: #FBEAE8; color: #C8312B; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-size: 13px">▲ 0.00%</span></td><td style="text-align: right; color: #6B6457">產業名稱</td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section style="background: #fff; border: 1px solid #D9CDB5; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px">
+        <h2 style="margin: 0; font-family: 'Noto Sans TC', sans-serif; font-size: 22px">產業漲跌排行</h2>
+        <span style="font-size: 14px; color: #6B6457">大盤下跌的日子，排在中線右邊的就是逆勢上漲的產業</span>
+      </div>
+      <sc-for list="{{sectors}}" as="s" hint-placeholder-count="8">
+        <div style="display: flex; align-items: center; gap: 16px">
+          <span style="width: 112px; font-size: 14px; flex-shrink: 0">產業名稱</span>
+          <div style="flex-grow: 1; display: flex; height: 18px">
+            <div style="flex: 1; display: flex; justify-content: flex-end; border-right: 1px solid #14233A"><div style="width: {{s.down}}; background: #1E7A44; border-radius: 3px 0 0 3px"></div></div>
+            <div style="flex: 1; display: flex"><div style="width: {{s.up}}; background: #C8312B; border-radius: 0 3px 3px 0"></div></div>
+          </div>
+          <span style="width: 72px; text-align: right; font-size: 14px; font-weight: 700; color: {{s.fg}}" class="num">{{s.label}}</span>
+        </div>
+      </sc-for>
+      <div style="display: flex; gap: 20px; font-size: 13px; color: #6B6457"><span><span style="color: #C8312B">■</span> 上漲</span><span><span style="color: #1E7A44">■</span> 下跌</span><span>實際列出證交所全部類股，由漲到跌排序</span></div>
+    </section>
+
+    <section style="border: 1.5px dashed #CFC3A8; border-radius: 20px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center">
+      <span style="font-size: 13px; font-weight: 700; color: {{accent}}; background: #E4ECF6; padding: 4px 10px; border-radius: 4px">即將推出</span>
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px">
+        <strong style="font-size: 17px">率先反彈趨勢</strong>
+        <span style="font-size: 14px; color: #6B6457">網站每天存一筆資料，累積足夠天數後就會在這裡畫出趨勢。</span>
+      </div>
+      <span style="font-size: 14px; color: #6B6457" class="num">已累積 <strong style="color: #14233A; font-size: 20px">00</strong> 個交易日</span>
+    </section>
+  </main>
+
+  <footer style="border-top: 1px solid #D9CDB5">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 24px; font-size: 13px; color: #6B6457; display: flex; flex-wrap: wrap; gap: 8px 24px">
+      <span>資料來源：臺灣證券交易所 OpenAPI（上市股票，盤後資料）</span>
+      <span>本站內容為個人學習筆記，非投資建議</span>
+      <a href="DesignHome.dc.html#about" style="color: #6B6457">關於這個網站</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1D4E89","options":["#1D4E89","#163D6B","#14233A"]},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const up = { bg: '#FBEAE8', fg: '#C8312B', chg: '▲ 0.00%' };
+    const dn = { bg: '#E6F3EB', fg: '#1E7A44', chg: '▼ 0.00%' };
+    const pattern = [up, dn, dn, up, dn];
+    const widths = [['0%', '70%', '#C8312B', '▲ 0.00%'], ['0%', '45%', '#C8312B', '▲ 0.00%'], ['0%', '20%', '#C8312B', '▲ 0.00%'], ['15%', '0%', '#1E7A44', '▼ 0.00%'], ['30%', '0%', '#1E7A44', '▼ 0.00%'], ['45%', '0%', '#1E7A44', '▼ 0.00%'], ['60%', '0%', '#1E7A44', '▼ 0.00%'], ['80%', '0%', '#1E7A44', '▼ 0.00%']];
+    return {
+      accent: this.props.accent ?? '#1D4E89',
+      vol: pattern.map((p, i) => ({ rank: i + 1, ...p })),
+      gain: [1, 2, 3, 4, 5].map((n) => ({ rank: n })),
+      sectors: widths.map(([down, up2, fg, label]) => ({ down, up: up2, fg, label }))
+    };
+  }
+}
+</script>
+</body>
+</html>
