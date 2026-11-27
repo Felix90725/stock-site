@@ -1,0 +1,15 @@
+{
+  "name": "stock-site-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "股市學習網站後端 API",
+  "type": "module",
+  "scripts": {
+    "db:setup": "node scripts/db-setup.js",
+    "db:setup:prod": "node scripts/db-setup.js --env production"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  }
+}
