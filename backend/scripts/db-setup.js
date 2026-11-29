@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import dotenv from 'dotenv';
 import pg from 'pg';
+import { normalizeDatabaseUrl } from '../src/db.js';
 
 const backendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -26,14 +27,7 @@ if (!process.env.DATABASE_URL) {
   process.exit(1);
 }
 
-// Neon 給的網址是 sslmode=require；明確改成最嚴格的 verify-full（加密＋驗證對方身分），
-// 行為跟現在一樣，但不會出現 pg 套件的升級警告
-const dbUrl = new URL(process.env.DATABASE_URL);
-if (['prefer', 'require', 'verify-ca'].includes(dbUrl.searchParams.get('sslmode'))) {
-  dbUrl.searchParams.set('sslmode', 'verify-full');
-}
-
-const client = new pg.Client({ connectionString: dbUrl.toString() });
+const client = new pg.Client({ connectionString: normalizeDatabaseUrl(process.env.DATABASE_URL) });
 
 try {
   console.log(`連線到 ${label} 資料庫…`);
