@@ -9,6 +9,8 @@ import dotenv from 'dotenv';
 import express from 'express';
 import categoriesRouter from './routes/categories.js';
 import termsRouter from './routes/terms.js';
+import marketRouter from './routes/market.js';
+import jobsRouter from './routes/jobs.js';
 
 // 本機讀 backend/.env；部署到 Render 時沒有這個檔案，改用平台後台設定的環境變數
 const backendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,6 +25,8 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/categories', categoriesRouter);
 app.use('/api/terms', termsRouter);
+app.use('/api/market', marketRouter);
+app.use('/api/jobs', jobsRouter);
 
 // 沒有這個 API
 app.use('/api', (req, res) => {
