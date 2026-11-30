@@ -1,6 +1,6 @@
 // 換頁規則（Vue Router）：哪個網址顯示哪一頁，以及每頁的分頁標題和介紹
 import { createRouter, createWebHistory } from 'vue-router';
-import { SITE_NAME, SITE_DESCRIPTION } from './site.js';
+import { SITE_NAME, setPageMeta } from './site.js';
 import HomePage from './pages/HomePage.vue';
 import MarketPage from './pages/MarketPage.vue';
 import TermsPage from './pages/TermsPage.vue';
@@ -29,6 +29,8 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, saved) {
     if (saved) return saved;
+    // 在股市辭典裡換名詞、換分類、搜尋時，停在原本的位置，不跳回最上面
+    if (to.path.startsWith('/terms') && from.path.startsWith('/terms')) return false;
     if (to.hash) return { el: to.hash };
     return { top: 0 };
   },
@@ -36,14 +38,9 @@ const router = createRouter({
 
 // 換頁後更新瀏覽器分頁的標題和介紹（頁面也可以自己再改，例如名詞詳細頁）
 router.afterEach((to) => {
+  // 名詞詳細頁（/terms/3）由頁面自己設定標題，才能顯示名詞名稱
+  if (to.path.startsWith('/terms/') && to.params.id) return;
   setPageMeta(to.meta.title, to.meta.description);
 });
-
-export function setPageMeta(title, description) {
-  document.title = title || SITE_NAME;
-  document
-    .querySelector('meta[name="description"]')
-    ?.setAttribute('content', description || SITE_DESCRIPTION);
-}
 
 export default router;
