@@ -9,6 +9,7 @@ defineProps({
   slow: { type: Boolean, default: false },
   error: { type: [Object, Error], default: null },
   height: { type: String, default: '160px' },
+  bare: { type: Boolean, default: false }, // 放在卡片裡面時不要再加框
 });
 </script>
 
@@ -16,7 +17,7 @@ defineProps({
   <div
     v-if="loading || error"
     class="box"
-    :class="{ 'is-error': error }"
+    :class="{ 'is-error': error, 'is-bare': bare }"
     :style="{ minHeight: height }"
     :aria-busy="loading ? 'true' : 'false'"
     role="status"
@@ -36,6 +37,13 @@ defineProps({
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
+}
+
+.is-bare {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
 }
 
 .msg {
