@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import express from 'express';
+import cors from 'cors';
 import categoriesRouter from './routes/categories.js';
 import termsRouter from './routes/terms.js';
 import marketRouter from './routes/market.js';
@@ -18,6 +19,14 @@ dotenv.config({ path: path.join(backendDir, '.env'), quiet: true });
 
 const app = express();
 app.disable('x-powered-by'); // 不對外透露用的是什麼伺服器
+
+// CORS：只允許正式網站和本機開發的前端呼叫 API，其他網站的網頁拿不到資料
+const ALLOWED_ORIGINS = [
+  'https://stock.felix.dpdns.org',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+];
+app.use(cors({ origin: ALLOWED_ORIGINS }));
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });

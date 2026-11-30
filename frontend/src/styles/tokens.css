@@ -1,0 +1,39 @@
+/*
+ * 設計變數（Design Tokens）
+ * 整個網站的顏色、字型、圓角都只在這裡定義，元件裡不直接寫色碼。
+ * 日後要換風格，只改這個檔案。
+ */
+:root {
+  /* 顏色 */
+  --color-bg: #F5F0E6;            /* 整頁背景（淺卡其） */
+  --color-surface: #FFFFFF;       /* 卡片、表格、表單 */
+  --color-border: #E5DCCB;        /* 卡片細框 */
+  --color-khaki: #EFE6D3;         /* 卡片裡的標籤、比喻框 */
+  --color-khaki-ink: #4F4129;     /* 卡其底上的字 */
+  --color-primary: #1D4E89;       /* 按鈕、連結 */
+  --color-primary-dark: #163D6B;  /* 按下、目前所在頁面的字 */
+  --color-primary-tint: #E4ECF6;  /* 目前所在頁面、列表選取的底色 */
+  --color-ink: #14233A;           /* 內文、大盤深色橫條 */
+  --color-muted: #6B6457;         /* 次要文字 */
+  --color-up: #C8312B;            /* 上漲 */
+  --color-up-bg: #FBEAE8;
+  --color-down: #1E7A44;          /* 下跌 */
+  --color-down-bg: #E6F3EB;
+
+  /* 字型 */
+  --font-sans: 'Noto Sans TC', system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-weight-bold: 700;
+
+  /* 圓角 */
+  --radius-card: 20px;   /* 卡片 */
+  --radius-md: 16px;     /* 小元件 */
+  --radius-sm: 12px;
+  --radius-pill: 999px;  /* 按鈕、標籤 */
+
+  /* 陰影（試用中：只用在導覽列，規格原本寫不用陰影） */
+  --shadow-nav: 0 1px 0 #D9CDB5;
+
+  /* 版面 */
+  --page-width: 1160px;
+  --tap-size: 44px;      /* 可點的東西最少這麼高 */
+}
