@@ -9,13 +9,13 @@ import { query } from '../db.js';
 
 const router = Router();
 
-const TERM_FIELDS = `
+export const TERM_FIELDS = `
   t.id, t.name, t.english, t.category_id, c.name AS category_name,
   t.plain, t.analogy, t.created_at, t.updated_at
 `;
 
 // 只接受正整數，例如 "2"；"abc"、"-1"、"2.5" 都不算
-function parseId(value) {
+export function parseId(value) {
   return /^[1-9]\d{0,8}$/.test(value) ? Number(value) : null;
 }
 
