@@ -1,6 +1,7 @@
 // 跟後端 API 要資料的共用程式
 //
 //   apiGet('/api/terms')     → 直接拿資料
+//   apiRequest('POST', ...)  → 送出資料（登入、新增、編輯、刪除）
 //   useApi((signal) => ...)  → 在頁面裡用，會自動記錄「載入中、太慢、失敗」三種狀態
 
 import { ref, shallowRef, watch, onBeforeUnmount } from 'vue';
@@ -18,19 +19,39 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiGet(path, { signal } = {}) {
+/**
+ * 呼叫後端 API 的共用函式
+ *   method  GET、POST、PUT、DELETE
+ *   body    要送出的資料（會轉成 JSON）
+ *   token   登入憑證；後台 API 才需要
+ */
+export async function apiRequest(method, path, { body, signal, token } = {}) {
+  const headers = { Accept: 'application/json' };
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   const res = await fetch(`${BASE_URL}${path}`, {
+    method,
     signal,
-    headers: { Accept: 'application/json' },
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
-  let body = null;
+  let data = null;
   try {
-    body = await res.json();
+    data = await res.json();
   } catch {
     // 回應不是 JSON，下面依狀態碼處理
   }
-  if (!res.ok) throw new ApiError(res.status, body?.error ?? `HTTP ${res.status}`);
-  return body;
+  if (!res.ok) {
+    const err = new ApiError(res.status, data?.error ?? `HTTP ${res.status}`);
+    err.fields = data?.fields ?? null; // 表單哪一格有問題
+    throw err;
+  }
+  return data;
+}
+
+export function apiGet(path, { signal } = {}) {
+  return apiRequest('GET', path, { signal });
 }
 
 /**

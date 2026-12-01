@@ -5,6 +5,8 @@ import HomePage from './pages/HomePage.vue';
 import MarketPage from './pages/MarketPage.vue';
 import TermsPage from './pages/TermsPage.vue';
 import LoginPage from './pages/LoginPage.vue';
+import AdminPage from './pages/AdminPage.vue';
+import { isLoggedIn } from './auth.js';
 import NotFoundPage from './pages/NotFoundPage.vue';
 
 const routes = [
@@ -21,6 +23,8 @@ const routes = [
     meta: { title: `股市辭典｜${SITE_NAME}`, description: '用白話和生活比喻解釋股市名詞，依分類瀏覽或直接搜尋。' },
   },
   { path: '/login', component: LoginPage, meta: { title: `管理者登入｜${SITE_NAME}` } },
+  // 後台：要登入才看得到
+  { path: '/admin', component: AdminPage, meta: { title: `後台｜${SITE_NAME}`, requiresAuth: true } },
   { path: '/:pathMatch(.*)*', component: NotFoundPage, meta: { title: `找不到這個頁面｜${SITE_NAME}` } },
 ];
 
@@ -34,6 +38,15 @@ const router = createRouter({
     if (to.hash) return { el: to.hash };
     return { top: 0 };
   },
+});
+
+// 換頁前檢查：沒登入不能進後台；已經登入就不用再看登入頁
+router.beforeEach((to) => {
+  if (to.meta.requiresAuth && !isLoggedIn.value) {
+    return { path: '/login', query: { redirect: to.fullPath } };
+  }
+  if (to.path === '/login' && isLoggedIn.value) return { path: '/admin' };
+  return true;
 });
 
 // 換頁後更新瀏覽器分頁的標題和介紹（頁面也可以自己再改，例如名詞詳細頁）

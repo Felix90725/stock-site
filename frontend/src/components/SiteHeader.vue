@@ -5,11 +5,20 @@
 -->
 <script setup>
 import { ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { SITE_NAME } from '../site.js';
+import { isLoggedIn, logout } from '../auth.js';
 
 const open = ref(false);
 const route = useRoute();
+const router = useRouter();
+
+// 登出：清掉登入憑證，回到首頁
+function onLogout() {
+  logout();
+  open.value = false;
+  router.push('/');
+}
 
 // 換頁後自動收起選單
 watch(() => route.fullPath, () => (open.value = false));
@@ -46,7 +55,11 @@ watch(() => route.fullPath, () => (open.value = false));
           <RouterLink to="/market" class="link" active-class="is-current">市場排行</RouterLink>
           <RouterLink to="/terms" class="link" active-class="is-current">股市辭典</RouterLink>
         </div>
-        <RouterLink to="/login" class="login">管理者登入</RouterLink>
+        <div v-if="isLoggedIn" class="admin-links">
+          <RouterLink to="/admin" class="admin-link" active-class="is-current">後台</RouterLink>
+          <button type="button" class="login" @click="onLogout">登出</button>
+        </div>
+        <RouterLink v-else to="/login" class="login" active-class="is-current">管理者登入</RouterLink>
       </div>
     </nav>
   </header>
@@ -118,8 +131,47 @@ watch(() => route.fullPath, () => (open.value = false));
 
 .login {
   padding: 0 18px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
   font-size: 14px;
   border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+.login:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.login.is-current {
+  background: var(--color-primary-tint);
+  border-color: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+  font-weight: var(--font-weight-bold);
+}
+
+/* 登入後：「後台」連結＋「登出」按鈕 */
+.admin-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  color: var(--color-primary-dark);
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.admin-link.is-current {
+  background: var(--color-primary-tint);
 }
 
 /* 「選單」按鈕只在手機出現 */
@@ -175,9 +227,16 @@ watch(() => route.fullPath, () => (open.value = false));
   }
 
   .link,
-  .login {
+  .login,
+  .admin-link {
     padding: 0 16px;
     font-size: 16px;
+  }
+
+  .admin-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
   }
 }
 </style>
