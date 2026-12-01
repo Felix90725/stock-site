@@ -22,6 +22,9 @@
   /* 錯誤提示（表單紅框、登入失敗）沿用上漲的紅色 */
   --color-danger: var(--color-up);
   --color-danger-bg: var(--color-up-bg);
+  /* 成功提示（已儲存）沿用下跌的綠色 */
+  --color-success: var(--color-down);
+  --color-success-bg: var(--color-down-bg);
 
   /* 字型 */
   --font-sans: 'Noto Sans TC', system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;

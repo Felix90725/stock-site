@@ -5,7 +5,7 @@
 -->
 <script setup>
 import { ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute, useRouter, isNavigationFailure, NavigationFailureType } from 'vue-router';
 import { SITE_NAME } from '../site.js';
 import { isLoggedIn, logout } from '../auth.js';
 
@@ -13,11 +13,11 @@ const open = ref(false);
 const route = useRoute();
 const router = useRouter();
 
-// 登出：清掉登入憑證，回到首頁
-function onLogout() {
-  logout();
+// 登出：先回首頁（後台有沒儲存的內容時會先問），確定離開了才清掉登入憑證
+async function onLogout() {
   open.value = false;
-  router.push('/');
+  const failure = await router.push('/');
+  if (!failure || isNavigationFailure(failure, NavigationFailureType.duplicated)) logout();
 }
 
 // 換頁後自動收起選單

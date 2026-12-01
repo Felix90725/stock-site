@@ -35,6 +35,8 @@ const router = createRouter({
     if (saved) return saved;
     // 在股市辭典裡換名詞、換分類、搜尋時，停在原本的位置，不跳回最上面
     if (to.path.startsWith('/terms') && from.path.startsWith('/terms')) return false;
+    // 後台裡切換名詞也一樣
+    if (to.path === '/admin' && from.path === '/admin') return false;
     if (to.hash) return { el: to.hash };
     return { top: 0 };
   },

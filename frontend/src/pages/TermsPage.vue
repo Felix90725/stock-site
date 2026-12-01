@@ -11,6 +11,7 @@ import { apiGet, useApi, ApiError } from '../api.js';
 import { fmtDate } from '../format.js';
 import { SITE_NAME, setPageMeta } from '../site.js';
 import LoadState from '../components/LoadState.vue';
+import { isLoggedIn } from '../auth.js';
 
 const route = useRoute();
 const router = useRouter();
@@ -263,10 +264,20 @@ watch(
           </div>
 
           <template v-else-if="selected">
-            <div class="detail-head">
-              <span class="khaki-tag">{{ selected.category_name }}</span>
-              <h2>{{ selected.name }}</h2>
-              <span v-if="selected.english" class="english">{{ selected.english }}</span>
+            <div class="detail-top">
+              <div class="detail-head">
+                <span class="khaki-tag">{{ selected.category_name }}</span>
+                <h2>{{ selected.name }}</h2>
+                <span v-if="selected.english" class="english">{{ selected.english }}</span>
+              </div>
+              <!-- 登入後才看得到 -->
+              <RouterLink
+                v-if="isLoggedIn"
+                :to="{ path: '/admin', query: { edit: String(selected.id) } }"
+                class="edit-btn"
+              >
+                編輯
+              </RouterLink>
             </div>
 
             <div class="block">
@@ -503,7 +514,32 @@ h1 {
   scroll-margin-top: 16px;
 }
 
+.detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.edit-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding: 0 18px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.edit-btn:hover {
+  background: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+}
+
 .detail-head {
+  flex-grow: 1;
   display: flex;
   flex-direction: column;
   gap: 6px;
