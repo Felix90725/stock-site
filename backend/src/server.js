@@ -26,10 +26,16 @@ app.disable('x-powered-by'); // 不對外透露用的是什麼伺服器
 app.set('trust proxy', 1);
 
 // CORS：只允許正式網站和本機開發的前端呼叫 API，其他網站的網頁拿不到資料
+// 需要再加網址時（例如 Cloudflare Pages 的測試網址），在環境變數 FRONTEND_ORIGIN 填上，
+// 多個用逗號隔開，例如 https://stock-site.pages.dev,https://abc.stock-site.pages.dev
 const ALLOWED_ORIGINS = [
   'https://stock.felix.dpdns.org',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
+  ...(process.env.FRONTEND_ORIGIN ?? '')
+    .split(',')
+    .map((s) => s.trim().replace(/\/+$/, ''))
+    .filter((s) => /^https?:\/\/[^/]+$/.test(s)),
 ];
 app.use(cors({ origin: ALLOWED_ORIGINS }));
 
