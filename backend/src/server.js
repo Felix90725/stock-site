@@ -22,9 +22,6 @@ dotenv.config({ path: path.join(backendDir, '.env'), quiet: true });
 const app = express();
 app.disable('x-powered-by'); // 不對外透露用的是什麼伺服器
 
-// Render 前面有一層轉送的伺服器，要設定這個才拿得到訪客真正的 IP（登入失敗次數依 IP 計算）
-app.set('trust proxy', 1);
-
 // CORS：只允許正式網站和本機開發的前端呼叫 API，其他網站的網頁拿不到資料
 // 需要再加網址時（例如 Cloudflare Pages 的測試網址），在環境變數 FRONTEND_ORIGIN 填上，
 // 多個用逗號隔開，例如 https://stock-site.pages.dev,https://abc.stock-site.pages.dev

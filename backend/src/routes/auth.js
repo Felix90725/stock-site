@@ -8,6 +8,7 @@ import { timingSafeEqual } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import {
   authConfig,
+  clientIp,
   signToken,
   lockRemaining,
   recordFailure,
@@ -31,7 +32,7 @@ router.post('/login', async (req, res) => {
     return res.status(503).json({ error: '伺服器尚未設定管理者帳號' });
   }
 
-  const ip = req.ip;
+  const ip = clientIp(req);
   const locked = lockRemaining(ip);
   if (locked) return res.status(429).json({ error: lockMessage(locked) });
 

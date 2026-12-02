@@ -55,6 +55,18 @@ export function requireAuth(req, res, next) {
   }
 }
 
+// ---- 訪客的 IP ----
+
+/**
+ * Render 前面還有 Cloudflare，轉送層數不固定，直接用 req.ip 會拿到中間伺服器的 IP。
+ * Cloudflare 會把真正的來源放在 CF-Connecting-IP，而且會蓋掉訪客自己填的值。
+ * 只有在 Render 上才相信這個欄位（Render 會自動設定環境變數 RENDER）。
+ */
+export function clientIp(req) {
+  if (process.env.RENDER) return req.get('cf-connecting-ip') || req.ip;
+  return req.ip;
+}
+
 // ---- 登入失敗次數（存在記憶體，伺服器重新啟動會歸零） ----
 
 const failures = new Map(); // 來源 IP → { count, lockedUntil }
