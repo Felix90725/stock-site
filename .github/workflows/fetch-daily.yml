@@ -1,0 +1,65 @@
+# 每天早上呼叫後端 API，抓證交所前一個交易日的盤後資料
+#
+# - 證交所 OpenAPI 約在隔天清晨 05:20 更新（12/02、12/03 實測），所以排在早上
+# - 抓兩次：07:23 主要、09:43 備援；重抓同一天只會覆蓋，不會重複
+# - 每天都跑（含假日），不用維護休市日曆
+# - cron 用的是 UTC，台灣時間 = UTC + 8
+# - 密語放在 GitHub Secrets 的 JOB_SECRET，要和 Render 上的相同
+
+name: 每日抓資料
+
+on:
+  schedule:
+    - cron: '23 23 * * *' # 台灣 07:23
+    - cron: '43 1 * * *' # 台灣 09:43（備援）
+  workflow_dispatch: # 在 Actions 頁面手動執行
+
+permissions: {} # 只呼叫 API，不需要任何 repo 權限
+
+concurrency:
+  group: fetch-daily
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      API: https://stock-site-api.onrender.com
+    steps:
+      - name: 叫醒後端
+        run: |
+          for i in $(seq 1 10); do
+            if curl -fsS -m 60 -o /dev/null "$API/api/health"; then
+              echo "後端已就緒"
+              exit 0
+            fi
+            echo "第 $i 次沒有回應，10 秒後再試"
+            sleep 10
+          done
+          echo "::error::後端一直沒有回應"
+          exit 1
+
+      - name: 抓資料
+        env:
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}
+        run: |
+          if [ -z "$JOB_SECRET" ]; then
+            echo "::error::GitHub Secrets 沒有設定 JOB_SECRET"
+            exit 1
+          fi
+          for i in 1 2 3; do
+            rm -f out.json
+            code=$(curl -sS -m 120 -o out.json -w '%{http_code}' -X POST \
+              -H "Authorization: Bearer $JOB_SECRET" "$API/api/jobs/fetch-daily") || code=000
+            echo "第 $i 次：HTTP $code"
+            cat out.json 2>/dev/null || true
+            echo
+            if [ "$code" = 200 ]; then exit 0; fi
+            if [ "$code" = 401 ]; then
+              echo "::error::JOB_SECRET 和 Render 上的不同"
+              exit 1
+            fi
+            if [ "$i" -lt 3 ]; then sleep 60; fi
+          done
+          echo "::error::抓資料失敗，請看上面的回應"
+          exit 1

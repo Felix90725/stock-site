@@ -9,7 +9,7 @@
 ```
 瀏覽器 → 前端（Vue 3・Cloudflare Pages）→ 後端 API（Express・Render）→ 資料庫（PostgreSQL・Neon）
                                               ↑
-                              證交所 OpenAPI（每個交易日收盤後抓一次，由 GitHub Actions 排程觸發）
+                              證交所 OpenAPI（每天早上抓前一個交易日，由 GitHub Actions 排程觸發）
 ```
 
 ## 資料夾
