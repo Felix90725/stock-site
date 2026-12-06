@@ -1,5 +1,6 @@
 // 每日抓資料：從證交所抓當天盤後資料，整批寫進資料庫。
 //
+// - 優先用官網報表（收盤後當天就有），抓不到才用 OpenAPI（最近一個交易日）
 // - 4 份資料都抓到、日期一致，才會寫入；任何一步失敗，資料庫維持原樣
 // - 同一天重抓會覆蓋，不會多出重複資料
 // - 休市日證交所給的是最近一個交易日，重抓只是覆蓋同一天
@@ -15,14 +16,15 @@ export function isFetchRunning() {
   return running;
 }
 
-export async function runFetchDaily() {
+export async function runFetchDaily(options = {}) {
   if (running) throw new Error('上一次抓資料還沒結束');
   running = true;
   const startedAt = Date.now();
   console.log(`[fetch-daily] 開始 ${new Date().toISOString()}`);
 
   try {
-    const { tradeDate, market, stocks, sectors } = await fetchDailyData();
+    const { tradeDate, market, stocks, sectors, source, fallbackReason } = await fetchDailyData(options);
+    if (fallbackReason) console.log(`[fetch-daily] 官網沒用上（${fallbackReason}），改用 OpenAPI`);
 
     await withTransaction(async (client) => {
       // 大盤：本月每一天都寫入（已有的覆蓋）
@@ -74,6 +76,7 @@ export async function runFetchDaily() {
 
     const summary = {
       trade_date: tradeDate,
+      source,
       stocks: stocks.length,
       stocks_with_industry: stocks.filter((s) => s.industry).length,
       sectors: sectors.length,
