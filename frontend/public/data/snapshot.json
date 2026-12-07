@@ -1,0 +1,534 @@
+{
+ "version": 1,
+ "responses": {
+  "/api/market/summary": {
+   "trade_date": "2026-12-07",
+   "market": {
+    "index_close": 38886.28,
+    "index_change": -2077.18,
+    "index_change_pct": -5.07,
+    "trade_value": 691408209105,
+    "trade_volume": 11237020272
+   },
+   "focus": {
+    "top_volume": {
+     "rank": 1,
+     "code": "1802",
+     "name": "台玻",
+     "industry": "玻璃陶瓷",
+     "close": 59.6,
+     "change": -6.6,
+     "change_pct": -9.97,
+     "volume": 94902
+    },
+    "top_gainer": {
+     "rank": 1,
+     "code": "2497",
+     "name": "怡利電",
+     "industry": "汽車工業",
+     "close": 36.05,
+     "change": 3.25,
+     "change_pct": 9.91,
+     "volume": 1058
+    },
+    "top_sector": {
+     "sector": "食品",
+     "change_pct": -0.2
+    }
+   }
+  },
+  "/api/market/index-history?days=20": [
+   {
+    "trade_date": "2026-11-10",
+    "index_close": 42711.92,
+    "index_change_pct": 2.52
+   },
+   {
+    "trade_date": "2026-11-11",
+    "index_close": 44257.15,
+    "index_change_pct": 3.62
+   },
+   {
+    "trade_date": "2026-11-12",
+    "index_close": 43091.87,
+    "index_change_pct": -2.63
+   },
+   {
+    "trade_date": "2026-11-13",
+    "index_close": 43675.12,
+    "index_change_pct": 1.35
+   },
+   {
+    "trade_date": "2026-11-16",
+    "index_close": 41040.08,
+    "index_change_pct": -6.03
+   },
+   {
+    "trade_date": "2026-11-17",
+    "index_close": 40092.11,
+    "index_change_pct": -2.31
+   },
+   {
+    "trade_date": "2026-11-18",
+    "index_close": 40194.91,
+    "index_change_pct": 0.26
+   },
+   {
+    "trade_date": "2026-11-19",
+    "index_close": 38426.89,
+    "index_change_pct": -4.4
+   },
+   {
+    "trade_date": "2026-11-20",
+    "index_close": 36033.29,
+    "index_change_pct": -6.23
+   },
+   {
+    "trade_date": "2026-11-23",
+    "index_close": 36811.89,
+    "index_change_pct": 2.16
+   },
+   {
+    "trade_date": "2026-11-24",
+    "index_close": 40122.35,
+    "index_change_pct": 8.99
+   },
+   {
+    "trade_date": "2026-11-25",
+    "index_close": 38195.43,
+    "index_change_pct": -4.8
+   },
+   {
+    "trade_date": "2026-11-26",
+    "index_close": 39151.81,
+    "index_change_pct": 2.5
+   },
+   {
+    "trade_date": "2026-11-27",
+    "index_close": 39308.08,
+    "index_change_pct": 0.4
+   },
+   {
+    "trade_date": "2026-11-30",
+    "index_close": 41119.55,
+    "index_change_pct": 4.61
+   },
+   {
+    "trade_date": "2026-12-01",
+    "index_close": 41540.04,
+    "index_change_pct": 1.02
+   },
+   {
+    "trade_date": "2026-12-02",
+    "index_close": 41252.01,
+    "index_change_pct": -0.69
+   },
+   {
+    "trade_date": "2026-12-03",
+    "index_close": 42043.09,
+    "index_change_pct": 1.92
+   },
+   {
+    "trade_date": "2026-12-04",
+    "index_close": 40963.46,
+    "index_change_pct": -2.57
+   },
+   {
+    "trade_date": "2026-12-07",
+    "index_close": 38886.28,
+    "index_change_pct": -5.07
+   }
+  ],
+  "/api/market/rankings": {
+   "trade_date": "2026-12-07",
+   "by_volume": [
+    {
+     "rank": 1,
+     "code": "1802",
+     "name": "台玻",
+     "industry": "玻璃陶瓷",
+     "close": 59.6,
+     "change": -6.6,
+     "change_pct": -9.97,
+     "volume": 94902
+    },
+    {
+     "rank": 2,
+     "code": "2409",
+     "name": "友達",
+     "industry": "光電業",
+     "close": 24.55,
+     "change": -1.45,
+     "change_pct": -5.58,
+     "volume": 93587
+    },
+    {
+     "rank": 3,
+     "code": "2303",
+     "name": "聯電",
+     "industry": "半導體業",
+     "close": 87.1,
+     "change": -4.4,
+     "change_pct": -4.81,
+     "volume": 85765
+    },
+    {
+     "rank": 4,
+     "code": "2468",
+     "name": "華經",
+     "industry": "資訊服務業",
+     "close": 72.5,
+     "change": -2.8,
+     "change_pct": -3.72,
+     "volume": 80235
+    },
+    {
+     "rank": 5,
+     "code": "3481",
+     "name": "群創",
+     "industry": "光電業",
+     "close": 32.9,
+     "change": -2.85,
+     "change_pct": -7.97,
+     "volume": 72343
+    }
+   ],
+   "by_gain": [
+    {
+     "rank": 1,
+     "code": "2497",
+     "name": "怡利電",
+     "industry": "汽車工業",
+     "close": 36.05,
+     "change": 3.25,
+     "change_pct": 9.91,
+     "volume": 1058
+    },
+    {
+     "rank": 2,
+     "code": "2923",
+     "name": "鼎固-KY",
+     "industry": "建材營造",
+     "close": 36.15,
+     "change": 3.25,
+     "change_pct": 9.88,
+     "volume": 233
+    },
+    {
+     "rank": 3,
+     "code": "2314",
+     "name": "台揚",
+     "industry": "通信網路業",
+     "close": 1.91,
+     "change": 0.17,
+     "change_pct": 9.77,
+     "volume": 1972
+    },
+    {
+     "rank": 4,
+     "code": "3593",
+     "name": "力銘",
+     "industry": "電子零組件業",
+     "close": 5.54,
+     "change": 0.35,
+     "change_pct": 6.74,
+     "volume": 37
+    },
+    {
+     "rank": 5,
+     "code": "3051",
+     "name": "力特",
+     "industry": "光電業",
+     "close": 20.4,
+     "change": 1.25,
+     "change_pct": 6.53,
+     "volume": 9582
+    }
+   ]
+  },
+  "/api/market/sectors": {
+   "trade_date": "2026-12-07",
+   "sectors": [
+    {
+     "sector": "食品",
+     "change_pct": -0.2
+    },
+    {
+     "sector": "建材營造",
+     "change_pct": -0.66
+    },
+    {
+     "sector": "觀光餐旅",
+     "change_pct": -0.76
+    },
+    {
+     "sector": "油電燃氣",
+     "change_pct": -0.8
+    },
+    {
+     "sector": "鋼鐵",
+     "change_pct": -0.94
+    },
+    {
+     "sector": "通信網路",
+     "change_pct": -0.96
+    },
+    {
+     "sector": "水泥",
+     "change_pct": -1.25
+    },
+    {
+     "sector": "橡膠",
+     "change_pct": -1.35
+    },
+    {
+     "sector": "造紙",
+     "change_pct": -1.69
+    },
+    {
+     "sector": "運動休閒",
+     "change_pct": -1.76
+    },
+    {
+     "sector": "汽車",
+     "change_pct": -1.81
+    },
+    {
+     "sector": "航運",
+     "change_pct": -1.87
+    },
+    {
+     "sector": "居家生活",
+     "change_pct": -1.93
+    },
+    {
+     "sector": "其他",
+     "change_pct": -2.06
+    },
+    {
+     "sector": "紡織纖維",
+     "change_pct": -2.07
+    },
+    {
+     "sector": "生技醫療",
+     "change_pct": -2.12
+    },
+    {
+     "sector": "數位雲端",
+     "change_pct": -2.93
+    },
+    {
+     "sector": "金融保險",
+     "change_pct": -3.05
+    },
+    {
+     "sector": "資訊服務",
+     "change_pct": -3.48
+    },
+    {
+     "sector": "電器電纜",
+     "change_pct": -3.7
+    },
+    {
+     "sector": "化學",
+     "change_pct": -3.78
+    },
+    {
+     "sector": "電子通路",
+     "change_pct": -3.84
+    },
+    {
+     "sector": "其他電子",
+     "change_pct": -5.19
+    },
+    {
+     "sector": "半導體",
+     "change_pct": -5.24
+    },
+    {
+     "sector": "電機機械",
+     "change_pct": -5.24
+    },
+    {
+     "sector": "綠能環保",
+     "change_pct": -5.32
+    },
+    {
+     "sector": "電腦及週邊設備",
+     "change_pct": -5.52
+    },
+    {
+     "sector": "光電",
+     "change_pct": -6.82
+    },
+    {
+     "sector": "塑膠",
+     "change_pct": -7.88
+    },
+    {
+     "sector": "電子零組件",
+     "change_pct": -8.97
+    },
+    {
+     "sector": "玻璃陶瓷",
+     "change_pct": -9.54
+    },
+    {
+     "sector": "貿易百貨",
+     "change_pct": null
+    }
+   ]
+  },
+  "/api/market/days-count": {
+   "days": 5
+  },
+  "/api/categories": [
+   {
+    "id": 1,
+    "name": "市場基礎",
+    "sort_order": 1,
+    "term_count": 1
+   },
+   {
+    "id": 2,
+    "name": "基本面",
+    "sort_order": 2,
+    "term_count": 1
+   },
+   {
+    "id": 3,
+    "name": "技術面",
+    "sort_order": 3,
+    "term_count": 0
+   },
+   {
+    "id": 4,
+    "name": "籌碼面",
+    "sort_order": 4,
+    "term_count": 1
+   },
+   {
+    "id": 5,
+    "name": "投資工具",
+    "sort_order": 5,
+    "term_count": 0
+   },
+   {
+    "id": 6,
+    "name": "總體經濟",
+    "sort_order": 6,
+    "term_count": 0
+   }
+  ],
+  "/api/terms": [
+   {
+    "id": 3,
+    "name": "外資",
+    "english": "Foreign Institutional Investors",
+    "category_id": 4,
+    "category_name": "籌碼面",
+    "plain": "外國的法人機構，例如國外的基金、銀行。因為資金大，買賣動向常被拿來觀察市場氣氛。",
+    "analogy": "像大型團購主，一次下單的量很大，常常會影響價格。",
+    "created_at": "2026-11-27T08:49:06.677Z",
+    "updated_at": "2026-11-27T08:49:06.677Z"
+   },
+   {
+    "id": 2,
+    "name": "本益比",
+    "english": "P/E Ratio",
+    "category_id": 2,
+    "category_name": "基本面",
+    "plain": "股價除以每股一年賺的錢，代表用現在的價格買，大約要幾年才能靠公司獲利回本。",
+    "analogy": "花 100 萬頂下一家一年賺 10 萬的店，本益比就是 10，大約 10 年回本。",
+    "created_at": "2026-11-27T08:49:06.677Z",
+    "updated_at": "2026-11-27T08:49:06.677Z"
+   },
+   {
+    "id": 1,
+    "name": "成交量",
+    "english": "Trading Volume",
+    "category_id": 1,
+    "category_name": "市場基礎",
+    "plain": "一段時間內買賣成交的股票數量，台股以「張」計算，1 張是 1,000 股。",
+    "analogy": "像夜市攤位一天賣出幾份。賣得多，代表很多人搶著買或搶著賣。",
+    "created_at": "2026-11-27T08:49:06.677Z",
+    "updated_at": "2026-11-27T08:49:06.677Z"
+   }
+  ],
+  "/api/terms?category=1": [
+   {
+    "id": 1,
+    "name": "成交量",
+    "english": "Trading Volume",
+    "category_id": 1,
+    "category_name": "市場基礎",
+    "plain": "一段時間內買賣成交的股票數量，台股以「張」計算，1 張是 1,000 股。",
+    "analogy": "像夜市攤位一天賣出幾份。賣得多，代表很多人搶著買或搶著賣。",
+    "created_at": "2026-11-27T08:49:06.677Z",
+    "updated_at": "2026-11-27T08:49:06.677Z"
+   }
+  ],
+  "/api/terms?category=2": [
+   {
+    "id": 2,
+    "name": "本益比",
+    "english": "P/E Ratio",
+    "category_id": 2,
+    "category_name": "基本面",
+    "plain": "股價除以每股一年賺的錢，代表用現在的價格買，大約要幾年才能靠公司獲利回本。",
+    "analogy": "花 100 萬頂下一家一年賺 10 萬的店，本益比就是 10，大約 10 年回本。",
+    "created_at": "2026-11-27T08:49:06.677Z",
+    "updated_at": "2026-11-27T08:49:06.677Z"
+   }
+  ],
+  "/api/terms?category=3": [],
+  "/api/terms?category=4": [
+   {
+    "id": 3,
+    "name": "外資",
+    "english": "Foreign Institutional Investors",
+    "category_id": 4,
+    "category_name": "籌碼面",
+    "plain": "外國的法人機構，例如國外的基金、銀行。因為資金大，買賣動向常被拿來觀察市場氣氛。",
+    "analogy": "像大型團購主，一次下單的量很大，常常會影響價格。",
+    "created_at": "2026-11-27T08:49:06.677Z",
+    "updated_at": "2026-11-27T08:49:06.677Z"
+   }
+  ],
+  "/api/terms?category=5": [],
+  "/api/terms?category=6": [],
+  "/api/terms/3": {
+   "id": 3,
+   "name": "外資",
+   "english": "Foreign Institutional Investors",
+   "category_id": 4,
+   "category_name": "籌碼面",
+   "plain": "外國的法人機構，例如國外的基金、銀行。因為資金大，買賣動向常被拿來觀察市場氣氛。",
+   "analogy": "像大型團購主，一次下單的量很大，常常會影響價格。",
+   "created_at": "2026-11-27T08:49:06.677Z",
+   "updated_at": "2026-11-27T08:49:06.677Z"
+  },
+  "/api/terms/2": {
+   "id": 2,
+   "name": "本益比",
+   "english": "P/E Ratio",
+   "category_id": 2,
+   "category_name": "基本面",
+   "plain": "股價除以每股一年賺的錢，代表用現在的價格買，大約要幾年才能靠公司獲利回本。",
+   "analogy": "花 100 萬頂下一家一年賺 10 萬的店，本益比就是 10，大約 10 年回本。",
+   "created_at": "2026-11-27T08:49:06.677Z",
+   "updated_at": "2026-11-27T08:49:06.677Z"
+  },
+  "/api/terms/1": {
+   "id": 1,
+   "name": "成交量",
+   "english": "Trading Volume",
+   "category_id": 1,
+   "category_name": "市場基礎",
+   "plain": "一段時間內買賣成交的股票數量，台股以「張」計算，1 張是 1,000 股。",
+   "analogy": "像夜市攤位一天賣出幾份。賣得多，代表很多人搶著買或搶著賣。",
+   "created_at": "2026-11-27T08:49:06.677Z",
+   "updated_at": "2026-11-27T08:49:06.677Z"
+  }
+ }
+}

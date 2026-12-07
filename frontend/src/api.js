@@ -3,6 +3,9 @@
 //   apiGet('/api/terms')     → 直接拿資料
 //   apiRequest('POST', ...)  → 送出資料（登入、新增、編輯、刪除）
 //   useApi((signal) => ...)  → 在頁面裡用，會自動記錄「載入中、太慢、失敗」三種狀態
+//
+// 資料快照：公開頁面可以先顯示 /data/snapshot.json 裡存好的資料（每次排程抓完資料後更新），
+// 不用等後端醒來；後端回應後再換成最新的。後台、搜尋不用快照。
 
 import { ref, shallowRef, watch, onBeforeUnmount } from 'vue';
 
@@ -54,12 +57,28 @@ export function apiGet(path, { signal } = {}) {
   return apiRequest('GET', path, { signal });
 }
 
+// ---- 資料快照 ----
+
+let snapshotPromise = null;
+
+/** 從快照找某個 API 的回應；沒有快照或沒有這個 API 就回傳 undefined */
+async function readSnapshot(path) {
+  snapshotPromise ??= fetch('/data/snapshot.json', { cache: 'no-cache' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((json) => json?.responses ?? null)
+    .catch(() => null);
+  const responses = await snapshotPromise;
+  return responses && Object.hasOwn(responses, path) ? responses[path] : undefined;
+}
+
 /**
  * 在頁面裡載入資料。
  * loader 收到 signal，換頁或重新載入時會取消舊的請求。
  * 有傳 source 時，source 變了就重新載入（例如切換分類、搜尋字）。
+ * options.snapshot 傳回這次要用的 API 路徑時，會先顯示快照裡的資料，
+ * 後端回應後再換成最新的；後端失敗時就繼續顯示快照，不顯示錯誤。
  */
-export function useApi(loader, source) {
+export function useApi(loader, source, options = {}) {
   const data = shallowRef(null);
   const error = ref(null);
   const loading = ref(true);
@@ -76,13 +95,27 @@ export function useApi(loader, source) {
     loading.value = true;
     slow.value = false;
     error.value = null;
-    slowTimer = setTimeout(() => (slow.value = true), SLOW_AFTER_MS);
+
+    // 先看快照：有的話馬上顯示，不用等後端
+    let shownSnapshot = false;
+    const snapshotPath = options.snapshot?.();
+    if (snapshotPath) {
+      const cached = await readSnapshot(snapshotPath);
+      if (current.signal.aborted) return;
+      if (cached !== undefined) {
+        data.value = cached;
+        loading.value = false;
+        shownSnapshot = true;
+      }
+    }
+    if (!shownSnapshot) slowTimer = setTimeout(() => (slow.value = true), SLOW_AFTER_MS);
 
     try {
       const result = await loader(current.signal);
       if (!current.signal.aborted) data.value = result;
     } catch (err) {
-      if (!current.signal.aborted) error.value = err;
+      // 已經顯示快照時，後端失敗就繼續顯示快照
+      if (!current.signal.aborted && !shownSnapshot) error.value = err;
     } finally {
       if (!current.signal.aborted) {
         clearTimeout(slowTimer);
@@ -101,4 +134,9 @@ export function useApi(loader, source) {
   });
 
   return { data, error, loading, slow, reload: load };
+}
+
+/** 公開頁面最常見的用法：讀一個固定的 API，先顯示快照 */
+export function usePublicApi(path) {
+  return useApi((signal) => apiGet(path, { signal }), null, { snapshot: () => path });
 }

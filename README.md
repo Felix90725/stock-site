@@ -16,7 +16,7 @@
 
 | 資料夾 | 內容 |
 | --- | --- |
-| `frontend/` | Vue 3 + Vite 前端 |
+| `frontend/` | Vue 3 + Vite 前端；`public/data/snapshot.json` 是排程自動更新的資料快照，不要手動改 |
 | `backend/` | Node.js + Express API、資料表建立腳本、每日抓資料程式 |
 | `.github/` | GitHub Actions 排程設定 |
 | `docs/` | 需求單、規格文件、設計稿 |

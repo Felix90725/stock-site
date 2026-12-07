@@ -8,7 +8,7 @@
 -->
 <script setup>
 import { computed } from 'vue';
-import { apiGet, useApi } from '../api.js';
+import { usePublicApi } from '../api.js';
 import { fmtNumber, fmtYi, fmtLots, fmtMonthDay } from '../format.js';
 import LoadState from '../components/LoadState.vue';
 import ChangeBadge from '../components/ChangeBadge.vue';
@@ -16,9 +16,9 @@ import IndexChart from '../components/IndexChart.vue';
 
 const NO_DATA = '第一筆資料將在下一個交易日收盤後出現';
 
-const summary = useApi((signal) => apiGet('/api/market/summary', { signal }));
-const history = useApi((signal) => apiGet('/api/market/index-history?days=20', { signal }));
-const terms = useApi((signal) => apiGet('/api/terms', { signal }));
+const summary = usePublicApi('/api/market/summary');
+const history = usePublicApi('/api/market/index-history?days=20');
+const terms = usePublicApi('/api/terms');
 
 const hasMarket = computed(() => Boolean(summary.data.value?.trade_date));
 const market = computed(() => summary.data.value?.market ?? null);

@@ -7,7 +7,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { apiGet, useApi, ApiError } from '../api.js';
+import { apiGet, useApi, usePublicApi, ApiError } from '../api.js';
 import { fmtDate } from '../format.js';
 import { SITE_NAME, setPageMeta } from '../site.js';
 import LoadState from '../components/LoadState.vue';
@@ -33,15 +33,17 @@ const listQuery = computed(() => {
 });
 
 // ---- 資料 ----
-const categories = useApi((signal) => apiGet('/api/categories', { signal }));
+const categories = usePublicApi('/api/categories');
 
+// 列表的 API 路徑；搜尋時不用快照（搜尋字無法事先存好）
+const termsPath = computed(() => {
+  const qs = new URLSearchParams(listQuery.value).toString();
+  return `/api/terms${qs ? `?${qs}` : ''}`;
+});
 const terms = useApi(
-  (signal) => {
-    const params = new URLSearchParams(listQuery.value);
-    const qs = params.toString();
-    return apiGet(`/api/terms${qs ? `?${qs}` : ''}`, { signal });
-  },
+  (signal) => apiGet(termsPath.value, { signal }),
   () => `${categoryId.value}|${q.value}`,
+  { snapshot: () => (q.value ? null : termsPath.value) },
 );
 
 // 有指定名詞時另外載入；名詞不存在（404）或網址格式不對（400）都當成「找不到」
@@ -56,6 +58,7 @@ const detail = useApi(
     }
   },
   () => termId.value,
+  { snapshot: () => (termId.value ? `/api/terms/${encodeURIComponent(termId.value)}` : null) },
 );
 
 const categoryList = computed(() => categories.data.value ?? []);

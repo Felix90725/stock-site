@@ -10,6 +10,7 @@
     "db:setup": "node scripts/db-setup.js",
     "db:setup:prod": "node scripts/db-setup.js --env production",
     "fetch": "node scripts/fetch-daily.js",
+    "snapshot": "node scripts/build-snapshot.js",
     "hash-password": "node scripts/hash-password.js"
   },
   "dependencies": {

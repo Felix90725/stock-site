@@ -6,6 +6,9 @@
 # - 每天都跑（含假日），不用維護休市日曆
 # - 時間避開整點（整點最容易延遲）
 # - cron 用的是 UTC，台灣時間 = UTC + 8
+# - 抓完後產生網站資料快照（frontend/public/data/snapshot.json），內容有變才 commit，
+#   Cloudflare 會自動重新部署，訪客打開網站就不用等後端醒來。
+#   機器人只會動這一個檔案，commit 訊息固定是「更新網站資料」。
 # - 密語放在 GitHub Secrets 的 JOB_SECRET，要和 Render 上的相同
 
 name: 每日抓資料
@@ -18,7 +21,7 @@ on:
     - cron: '43 1 * * *' # 台灣 09:43
   workflow_dispatch: # 在 Actions 頁面手動執行
 
-permissions: {} # 只呼叫 API，不需要任何 repo 權限
+permissions: {} # 預設沒有任何權限，下面只給這個工作「寫入 repo」的權限
 
 concurrency:
   group: fetch-daily
@@ -26,7 +29,9 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    permissions:
+      contents: write # 只為了 commit 資料快照
     env:
       API: https://stock-site-api.onrender.com
     steps:
@@ -66,4 +71,39 @@ jobs:
             if [ "$i" -lt 3 ]; then sleep 60; fi
           done
           echo "::error::抓資料失敗，請看上面的回應"
+          exit 1
+
+      # 就算上面抓資料失敗，也照樣更新快照（例如後台改過名詞）；後端連不上時這步也會失敗
+      - name: 取得程式碼
+        if: ${{ !cancelled() }}
+        uses: actions/checkout@v4
+
+      - name: 產生資料快照
+        if: ${{ !cancelled() }}
+        run: node backend/scripts/build-snapshot.js
+
+      - name: 有變才 commit 快照
+        if: ${{ !cancelled() }}
+        run: |
+          FILE=frontend/public/data/snapshot.json
+          git add "$FILE"
+          if git diff --cached --quiet; then
+            echo "快照沒有變，不用 commit"
+            exit 0
+          fi
+          # 保險：除了快照檔，不准有其他檔案被改
+          others=$(git status --porcelain | grep -v " $FILE\$" || true)
+          if [ -n "$others" ]; then
+            echo "::error::除了快照還有其他檔案被改，停止 commit：$others"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "更新網站資料"
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "push 失敗（可能剛好有人 push），拉最新的再試"
+            git pull --rebase
+          done
+          echo "::error::快照 push 失敗"
           exit 1

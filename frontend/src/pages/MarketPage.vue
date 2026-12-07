@@ -7,17 +7,17 @@
 -->
 <script setup>
 import { computed } from 'vue';
-import { apiGet, useApi } from '../api.js';
+import { usePublicApi } from '../api.js';
 import { fmtNumber, fmtPct, direction } from '../format.js';
 import LoadState from '../components/LoadState.vue';
 import ChangeBadge from '../components/ChangeBadge.vue';
 
 const NO_DATA = '第一筆資料將在下一個交易日收盤後出現';
 
-const summary = useApi((signal) => apiGet('/api/market/summary', { signal }));
-const rankings = useApi((signal) => apiGet('/api/market/rankings', { signal }));
-const sectors = useApi((signal) => apiGet('/api/market/sectors', { signal }));
-const days = useApi((signal) => apiGet('/api/market/days-count', { signal }));
+const summary = usePublicApi('/api/market/summary');
+const rankings = usePublicApi('/api/market/rankings');
+const sectors = usePublicApi('/api/market/sectors');
+const days = usePublicApi('/api/market/days-count');
 
 const market = computed(() => summary.data.value?.market ?? null);
 const marketDir = computed(() => direction(market.value?.index_change_pct ?? null));
