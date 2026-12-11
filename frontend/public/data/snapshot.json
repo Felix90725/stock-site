@@ -2,13 +2,13 @@
  "version": 1,
  "responses": {
   "/api/market/summary": {
-   "trade_date": "2026-12-10",
+   "trade_date": "2026-12-11",
    "market": {
-    "index_close": 38880.12,
-    "index_change": 246.83,
-    "index_change_pct": 0.64,
-    "trade_value": 606374928547,
-    "trade_volume": 8016369908
+    "index_close": 36814.39,
+    "index_change": -2065.73,
+    "index_change_pct": -5.31,
+    "trade_value": 619678527784,
+    "trade_volume": 11750564814
    },
    "focus": {
     "top_volume": {
@@ -16,33 +16,28 @@
      "code": "1802",
      "name": "台玻",
      "industry": "玻璃陶瓷",
-     "close": 64.6,
-     "change": 5.8,
-     "change_pct": 9.86,
-     "volume": 242421
+     "close": 59.9,
+     "change": -4.7,
+     "change_pct": -7.28,
+     "volume": 186584
     },
     "top_gainer": {
      "rank": 1,
-     "code": "3305",
-     "name": "昇貿",
-     "industry": "其他電子業",
-     "close": 109,
-     "change": 9.9,
-     "change_pct": 9.99,
-     "volume": 4689
+     "code": "6183",
+     "name": "關貿",
+     "industry": "資訊服務業",
+     "close": 99.7,
+     "change": 9,
+     "change_pct": 9.92,
+     "volume": 912
     },
     "top_sector": {
-     "sector": "玻璃陶瓷",
-     "change_pct": 9.23
+     "sector": "食品",
+     "change_pct": -0.8
     }
    }
   },
   "/api/market/index-history?days=20": [
-   {
-    "trade_date": "2026-11-13",
-    "index_close": 43675.12,
-    "index_change_pct": 1.35
-   },
    {
     "trade_date": "2026-11-16",
     "index_close": 41040.08,
@@ -137,250 +132,255 @@
     "trade_date": "2026-12-10",
     "index_close": 38880.12,
     "index_change_pct": 0.64
+   },
+   {
+    "trade_date": "2026-12-11",
+    "index_close": 36814.39,
+    "index_change_pct": -5.31
    }
   ],
   "/api/market/rankings": {
-   "trade_date": "2026-12-10",
+   "trade_date": "2026-12-11",
    "by_volume": [
     {
      "rank": 1,
      "code": "1802",
      "name": "台玻",
      "industry": "玻璃陶瓷",
-     "close": 64.6,
-     "change": 5.8,
-     "change_pct": 9.86,
-     "volume": 242421
+     "close": 59.9,
+     "change": -4.7,
+     "change_pct": -7.28,
+     "volume": 186584
     },
     {
      "rank": 2,
-     "code": "2355",
-     "name": "敬鵬",
-     "industry": "電子零組件業",
-     "close": 66.3,
-     "change": 0.8,
-     "change_pct": 1.22,
-     "volume": 106028
+     "code": "2891",
+     "name": "中信金",
+     "industry": "金融保險業",
+     "close": 57,
+     "change": -3.3,
+     "change_pct": -5.47,
+     "volume": 96222
     },
     {
      "rank": 3,
-     "code": "2344",
-     "name": "華邦電",
-     "industry": "半導體業",
-     "close": 109,
-     "change": 0,
-     "change_pct": 0,
-     "volume": 81822
-    },
-    {
-     "rank": 4,
-     "code": "1303",
-     "name": "南亞",
-     "industry": "塑膠工業",
-     "close": 247,
-     "change": 8,
-     "change_pct": 3.35,
-     "volume": 77227
-    },
-    {
-     "rank": 5,
      "code": "2409",
      "name": "友達",
      "industry": "光電業",
-     "close": 24.05,
-     "change": 0.1,
-     "change_pct": 0.42,
-     "volume": 67987
+     "close": 22.65,
+     "change": -1.4,
+     "change_pct": -5.82,
+     "volume": 81711
+    },
+    {
+     "rank": 4,
+     "code": "2887",
+     "name": "台新新光金",
+     "industry": "金融保險業",
+     "close": 30.85,
+     "change": -1.25,
+     "change_pct": -3.89,
+     "volume": 80642
+    },
+    {
+     "rank": 5,
+     "code": "3481",
+     "name": "群創",
+     "industry": "光電業",
+     "close": 30.95,
+     "change": -2.8,
+     "change_pct": -8.3,
+     "volume": 71142
     }
    ],
    "by_gain": [
     {
      "rank": 1,
-     "code": "3305",
-     "name": "昇貿",
-     "industry": "其他電子業",
-     "close": 109,
-     "change": 9.9,
-     "change_pct": 9.99,
-     "volume": 4689
+     "code": "6183",
+     "name": "關貿",
+     "industry": "資訊服務業",
+     "close": 99.7,
+     "change": 9,
+     "change_pct": 9.92,
+     "volume": 912
     },
     {
      "rank": 2,
-     "code": "2374",
-     "name": "佳能",
-     "industry": "光電業",
-     "close": 56.3,
-     "change": 5.1,
-     "change_pct": 9.96,
-     "volume": 29269
+     "code": "6614",
+     "name": "資拓宏宇",
+     "industry": "數位雲端",
+     "close": 55.9,
+     "change": 5,
+     "change_pct": 9.82,
+     "volume": 8437
     },
     {
      "rank": 3,
-     "code": "4562",
-     "name": "穎漢",
-     "industry": "電機機械",
-     "close": 28.15,
-     "change": 2.55,
-     "change_pct": 9.96,
-     "volume": 496
+     "code": "8478",
+     "name": "東哥遊艇",
+     "industry": "運動休閒",
+     "close": 112,
+     "change": 10,
+     "change_pct": 9.8,
+     "volume": 333
     },
     {
      "rank": 4,
-     "code": "4916",
-     "name": "事欣科",
-     "industry": "電腦及週邊設備業",
-     "close": 116,
-     "change": 10.5,
-     "change_pct": 9.95,
-     "volume": 26858
+     "code": "6550",
+     "name": "北極星藥業-KY",
+     "industry": "生技醫療業",
+     "close": 14.6,
+     "change": 1.3,
+     "change_pct": 9.77,
+     "volume": 2935
     },
     {
      "rank": 5,
-     "code": "8374",
-     "name": "羅昇",
-     "industry": "電機機械",
-     "close": 67.4,
-     "change": 6.1,
-     "change_pct": 9.95,
-     "volume": 1634
+     "code": "6743",
+     "name": "安普新",
+     "industry": "其他電子業",
+     "close": 35.3,
+     "change": 3.05,
+     "change_pct": 9.46,
+     "volume": 3893
     }
    ]
   },
   "/api/market/sectors": {
-   "trade_date": "2026-12-10",
+   "trade_date": "2026-12-11",
    "sectors": [
     {
-     "sector": "玻璃陶瓷",
-     "change_pct": 9.23
-    },
-    {
-     "sector": "生技醫療",
-     "change_pct": 3.49
-    },
-    {
-     "sector": "電子通路",
-     "change_pct": 2.82
-    },
-    {
-     "sector": "綠能環保",
-     "change_pct": 2.72
-    },
-    {
-     "sector": "電機機械",
-     "change_pct": 2.72
-    },
-    {
-     "sector": "塑膠",
-     "change_pct": 2.57
-    },
-    {
-     "sector": "油電燃氣",
-     "change_pct": 2.54
-    },
-    {
-     "sector": "汽車",
-     "change_pct": 2.41
-    },
-    {
-     "sector": "資訊服務",
-     "change_pct": 2.39
-    },
-    {
-     "sector": "運動休閒",
-     "change_pct": 1.97
-    },
-    {
-     "sector": "數位雲端",
-     "change_pct": 1.66
-    },
-    {
-     "sector": "化學",
-     "change_pct": 1.65
+     "sector": "食品",
+     "change_pct": -0.8
     },
     {
      "sector": "居家生活",
-     "change_pct": 1.63
+     "change_pct": -0.85
     },
     {
-     "sector": "其他",
-     "change_pct": 1.43
-    },
-    {
-     "sector": "電子零組件",
-     "change_pct": 1.24
-    },
-    {
-     "sector": "電器電纜",
-     "change_pct": 1.19
-    },
-    {
-     "sector": "食品",
-     "change_pct": 1.19
-    },
-    {
-     "sector": "通信網路",
-     "change_pct": 1.13
-    },
-    {
-     "sector": "橡膠",
-     "change_pct": 1.11
-    },
-    {
-     "sector": "光電",
-     "change_pct": 1.09
+     "sector": "汽車",
+     "change_pct": -1.07
     },
     {
      "sector": "紡織纖維",
-     "change_pct": 1.08
-    },
-    {
-     "sector": "觀光餐旅",
-     "change_pct": 1.01
-    },
-    {
-     "sector": "建材營造",
-     "change_pct": 0.97
-    },
-    {
-     "sector": "水泥",
-     "change_pct": 0.96
-    },
-    {
-     "sector": "金融保險",
-     "change_pct": 0.95
-    },
-    {
-     "sector": "鋼鐵",
-     "change_pct": 0.94
-    },
-    {
-     "sector": "貿易百貨",
-     "change_pct": 0.93
-    },
-    {
-     "sector": "航運",
-     "change_pct": 0.44
-    },
-    {
-     "sector": "半導體",
-     "change_pct": 0.26
+     "change_pct": -1.62
     },
     {
      "sector": "造紙",
-     "change_pct": 0.18
+     "change_pct": -2.09
+    },
+    {
+     "sector": "觀光餐旅",
+     "change_pct": -2.1
+    },
+    {
+     "sector": "橡膠",
+     "change_pct": -2.27
+    },
+    {
+     "sector": "生技醫療",
+     "change_pct": -2.27
+    },
+    {
+     "sector": "貿易百貨",
+     "change_pct": -2.3
+    },
+    {
+     "sector": "鋼鐵",
+     "change_pct": -2.64
+    },
+    {
+     "sector": "資訊服務",
+     "change_pct": -2.75
+    },
+    {
+     "sector": "水泥",
+     "change_pct": -2.83
+    },
+    {
+     "sector": "運動休閒",
+     "change_pct": -2.83
+    },
+    {
+     "sector": "金融保險",
+     "change_pct": -2.85
+    },
+    {
+     "sector": "航運",
+     "change_pct": -3.04
+    },
+    {
+     "sector": "電子通路",
+     "change_pct": -3.16
+    },
+    {
+     "sector": "通信網路",
+     "change_pct": -3.29
+    },
+    {
+     "sector": "其他",
+     "change_pct": -3.37
+    },
+    {
+     "sector": "電器電纜",
+     "change_pct": -3.52
+    },
+    {
+     "sector": "數位雲端",
+     "change_pct": -3.65
+    },
+    {
+     "sector": "建材營造",
+     "change_pct": -3.75
+    },
+    {
+     "sector": "綠能環保",
+     "change_pct": -4.69
     },
     {
      "sector": "電腦及週邊設備",
-     "change_pct": 0.17
+     "change_pct": -4.99
     },
     {
      "sector": "其他電子",
-     "change_pct": -0.24
+     "change_pct": -5.12
+    },
+    {
+     "sector": "化學",
+     "change_pct": -5.48
+    },
+    {
+     "sector": "半導體",
+     "change_pct": -5.48
+    },
+    {
+     "sector": "電機機械",
+     "change_pct": -5.61
+    },
+    {
+     "sector": "油電燃氣",
+     "change_pct": -6.67
+    },
+    {
+     "sector": "玻璃陶瓷",
+     "change_pct": -7.13
+    },
+    {
+     "sector": "光電",
+     "change_pct": -7.64
+    },
+    {
+     "sector": "電子零組件",
+     "change_pct": -8.88
+    },
+    {
+     "sector": "塑膠",
+     "change_pct": -8.89
     }
    ]
   },
   "/api/market/days-count": {
-   "days": 8
+   "days": 9
   },
   "/api/categories": [
    {
