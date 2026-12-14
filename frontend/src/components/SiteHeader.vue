@@ -28,7 +28,8 @@ watch(() => route.fullPath, () => (open.value = false));
   <header class="wrap header">
     <nav class="nav" :class="{ 'is-open': open }" aria-label="主選單" @keydown.esc="open = false">
       <RouterLink to="/" class="brand">
-        <span class="logo" aria-hidden="true"></span>{{ SITE_NAME }}
+        <!-- 跟瀏覽器分頁的小圖示用同一個檔案，換 logo 只要改 public/favicon.svg -->
+        <img class="logo" src="/favicon.svg" alt="" width="30" height="30" />{{ SITE_NAME }}
       </RouterLink>
 
       <button
@@ -95,8 +96,6 @@ watch(() => route.fullPath, () => (open.value = false));
 .logo {
   width: 30px;
   height: 30px;
-  border-radius: 50%;
-  background: var(--color-primary);
 }
 
 .menu {
