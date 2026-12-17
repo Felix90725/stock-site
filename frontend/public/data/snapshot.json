@@ -7,8 +7,8 @@
     "index_close": 38267.23,
     "index_change": 1400.71,
     "index_change_pct": 3.8,
-    "trade_value": 756672790300,
-    "trade_volume": 10516233326
+    "trade_value": 764865442642,
+    "trade_volume": 10547114614
    },
    "focus": {
     "top_volume": {
@@ -19,7 +19,7 @@
      "close": 54.6,
      "change": 0,
      "change_pct": 0,
-     "volume": 195444
+     "volume": 202203
     },
     "top_gainer": {
      "rank": 1,
@@ -150,7 +150,7 @@
      "close": 54.6,
      "change": 0,
      "change_pct": 0,
-     "volume": 195444
+     "volume": 202203
     },
     {
      "rank": 2,
@@ -170,7 +170,7 @@
      "close": 112.5,
      "change": 10,
      "change_pct": 9.76,
-     "volume": 120458
+     "volume": 121058
     },
     {
      "rank": 4,
@@ -180,7 +180,7 @@
      "close": 186,
      "change": 12,
      "change_pct": 6.9,
-     "volume": 109427
+     "volume": 110969
     },
     {
      "rank": 5,
