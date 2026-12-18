@@ -7,8 +7,8 @@
     "index_close": 38437.38,
     "index_change": 170.15,
     "index_change_pct": 0.44,
-    "trade_value": 1043605722558,
-    "trade_volume": 12853394120
+    "trade_value": 1059704025774,
+    "trade_volume": 12910292120
    },
    "focus": {
     "top_volume": {
@@ -19,7 +19,7 @@
      "close": 52.8,
      "change": -1.8,
      "change_pct": -3.3,
-     "volume": 348947
+     "volume": 349588
     },
     "top_gainer": {
      "rank": 1,
@@ -150,7 +150,7 @@
      "close": 52.8,
      "change": -1.8,
      "change_pct": -3.3,
-     "volume": 348947
+     "volume": 349588
     },
     {
      "rank": 2,
@@ -184,13 +184,13 @@
     },
     {
      "rank": 5,
-     "code": "2886",
-     "name": "兆豐金",
-     "industry": "金融保險業",
-     "close": 44.75,
-     "change": -1.45,
-     "change_pct": -3.14,
-     "volume": 137249
+     "code": "2409",
+     "name": "友達",
+     "industry": "光電業",
+     "close": 22.2,
+     "change": -0.75,
+     "change_pct": -3.27,
+     "volume": 138134
     }
    ],
    "by_gain": [
