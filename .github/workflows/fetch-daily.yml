@@ -29,23 +29,36 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     permissions:
       contents: write # 只為了 commit 資料快照
     env:
       API: https://stock-site-api.onrender.com
     steps:
+      # Render 免費方案閒置會休眠，有時會先馬上回錯誤、過幾分鐘才醒，所以最多等約 8 分鐘
+      # 每次失敗都記下狀態碼和 Render 的標頭，之後才查得出原因
       - name: 叫醒後端
+        env:
+          WAIT_SECONDS: 480
+          RETRY_SECONDS: 15
         run: |
-          for i in $(seq 1 10); do
-            if curl -fsS -m 60 -o /dev/null "$API/api/health"; then
-              echo "後端已就緒"
+          deadline=$((SECONDS + WAIT_SECONDS))
+          i=0
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            i=$((i + 1))
+            rm -f headers.txt
+            code=$(curl -sS -m 60 -o /dev/null -D headers.txt -w '%{http_code}' "$API/api/health") || code=000
+            if [ "$code" = 200 ]; then
+              echo "後端已就緒（第 $i 次，共等了 $SECONDS 秒）"
+              rm -f headers.txt
               exit 0
             fi
-            echo "第 $i 次沒有回應，10 秒後再試"
-            sleep 10
+            echo "第 $i 次：HTTP $code（已等 $SECONDS 秒），$RETRY_SECONDS 秒後再試"
+            grep -iE '^(x-render-routing|retry-after|server|cf-mitigated):' headers.txt 2>/dev/null || true
+            sleep "$RETRY_SECONDS"
           done
-          echo "::error::後端一直沒有回應"
+          rm -f headers.txt
+          echo "::error::等了 $SECONDS 秒後端還是沒有回應，最後一次是 HTTP $code"
           exit 1
 
       - name: 抓資料
