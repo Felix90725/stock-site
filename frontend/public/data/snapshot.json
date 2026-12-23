@@ -2,13 +2,13 @@
  "version": 1,
  "responses": {
   "/api/market/summary": {
-   "trade_date": "2026-12-22",
+   "trade_date": "2026-12-23",
    "market": {
-    "index_close": 38667.49,
-    "index_change": -853.2,
-    "index_change_pct": -2.16,
-    "trade_value": 731393447275,
-    "trade_volume": 9861485569
+    "index_close": 37271.13,
+    "index_change": -1396.36,
+    "index_change_pct": -3.61,
+    "trade_value": 732987265306,
+    "trade_volume": 11690813461
    },
    "focus": {
     "top_volume": {
@@ -16,33 +16,28 @@
      "code": "2891",
      "name": "中信金",
      "industry": "金融保險業",
-     "close": 55.1,
-     "change": -0.2,
-     "change_pct": -0.36,
-     "volume": 223719
+     "close": 55.2,
+     "change": 0.1,
+     "change_pct": 0.18,
+     "volume": 211224
     },
     "top_gainer": {
      "rank": 1,
-     "code": "7823",
-     "name": "奧義賽博-KY創",
-     "industry": "數位雲端",
-     "close": 121,
-     "change": 11,
+     "code": "6550",
+     "name": "北極星藥業-KY",
+     "industry": "生技醫療業",
+     "close": 20.9,
+     "change": 1.9,
      "change_pct": 10,
-     "volume": 99
+     "volume": 6127
     },
     "top_sector": {
-     "sector": "數位雲端",
-     "change_pct": 1.64
+     "sector": "生技醫療",
+     "change_pct": 4.36
     }
    }
   },
   "/api/market/index-history?days=20": [
-   {
-    "trade_date": "2026-11-25",
-    "index_close": 38195.43,
-    "index_change_pct": -4.8
-   },
    {
     "trade_date": "2026-11-26",
     "index_close": 39151.81,
@@ -137,250 +132,255 @@
     "trade_date": "2026-12-22",
     "index_close": 38667.49,
     "index_change_pct": -2.16
+   },
+   {
+    "trade_date": "2026-12-23",
+    "index_close": 37271.13,
+    "index_change_pct": -3.61
    }
   ],
   "/api/market/rankings": {
-   "trade_date": "2026-12-22",
+   "trade_date": "2026-12-23",
    "by_volume": [
     {
      "rank": 1,
      "code": "2891",
      "name": "中信金",
      "industry": "金融保險業",
-     "close": 55.1,
-     "change": -0.2,
-     "change_pct": -0.36,
-     "volume": 223719
+     "close": 55.2,
+     "change": 0.1,
+     "change_pct": 0.18,
+     "volume": 211224
     },
     {
      "rank": 2,
      "code": "2880",
      "name": "華南金",
      "industry": "金融保險業",
-     "close": 34.8,
-     "change": -1.2,
-     "change_pct": -3.33,
-     "volume": 176985
+     "close": 35.45,
+     "change": 0.65,
+     "change_pct": 1.87,
+     "volume": 175139
     },
     {
      "rank": 3,
      "code": "2886",
      "name": "兆豐金",
      "industry": "金融保險業",
-     "close": 42.2,
-     "change": -2.15,
-     "change_pct": -4.85,
-     "volume": 159536
+     "close": 42.7,
+     "change": 0.5,
+     "change_pct": 1.18,
+     "volume": 144485
     },
     {
      "rank": 4,
-     "code": "1802",
-     "name": "台玻",
-     "industry": "玻璃陶瓷",
-     "close": 53,
-     "change": -1,
-     "change_pct": -1.85,
-     "volume": 99732
+     "code": "5388",
+     "name": "中磊",
+     "industry": "通信網路業",
+     "close": 102,
+     "change": 8.8,
+     "change_pct": 9.44,
+     "volume": 100928
     },
     {
      "rank": 5,
-     "code": "2303",
-     "name": "聯電",
-     "industry": "半導體業",
-     "close": 85.9,
-     "change": -2.7,
-     "change_pct": -3.05,
-     "volume": 96205
+     "code": "1303",
+     "name": "南亞",
+     "industry": "塑膠工業",
+     "close": 183.5,
+     "change": -7.5,
+     "change_pct": -3.93,
+     "volume": 87250
     }
    ],
    "by_gain": [
     {
      "rank": 1,
-     "code": "7823",
-     "name": "奧義賽博-KY創",
-     "industry": "數位雲端",
-     "close": 121,
-     "change": 11,
+     "code": "6550",
+     "name": "北極星藥業-KY",
+     "industry": "生技醫療業",
+     "close": 20.9,
+     "change": 1.9,
      "change_pct": 10,
-     "volume": 99
+     "volume": 6127
     },
     {
      "rank": 2,
-     "code": "6526",
-     "name": "達發",
-     "industry": "半導體業",
-     "close": 925,
-     "change": 84,
-     "change_pct": 9.99,
-     "volume": 8445
+     "code": "3447",
+     "name": "展達",
+     "industry": "通信網路業",
+     "close": 23.1,
+     "change": 2.1,
+     "change_pct": 10,
+     "volume": 1157
     },
     {
      "rank": 3,
-     "code": "4968",
-     "name": "立積",
-     "industry": "半導體業",
-     "close": 89.2,
-     "change": 8.1,
-     "change_pct": 9.99,
-     "volume": 2719
+     "code": "6541",
+     "name": "泰福-KY",
+     "industry": "生技醫療業",
+     "close": 27.6,
+     "change": 2.5,
+     "change_pct": 9.96,
+     "volume": 282
     },
     {
      "rank": 4,
-     "code": "2374",
-     "name": "佳能",
-     "industry": "光電業",
-     "close": 64,
-     "change": 5.8,
-     "change_pct": 9.97,
-     "volume": 23445
+     "code": "5203",
+     "name": "訊連",
+     "industry": "資訊服務業",
+     "close": 71.9,
+     "change": 6.5,
+     "change_pct": 9.94,
+     "volume": 4541
     },
     {
      "rank": 5,
-     "code": "2379",
-     "name": "瑞昱",
-     "industry": "半導體業",
-     "close": 850,
-     "change": 77,
-     "change_pct": 9.96,
-     "volume": 20848
+     "code": "2349",
+     "name": "錸德",
+     "industry": "光電業",
+     "close": 9.51,
+     "change": 0.86,
+     "change_pct": 9.94,
+     "volume": 4533
     }
    ]
   },
   "/api/market/sectors": {
-   "trade_date": "2026-12-22",
+   "trade_date": "2026-12-23",
    "sectors": [
     {
-     "sector": "數位雲端",
-     "change_pct": 1.64
+     "sector": "生技醫療",
+     "change_pct": 4.36
     },
     {
      "sector": "資訊服務",
-     "change_pct": 1.38
+     "change_pct": 2.73
     },
     {
-     "sector": "汽車",
-     "change_pct": 1.1
-    },
-    {
-     "sector": "生技醫療",
-     "change_pct": 1
+     "sector": "數位雲端",
+     "change_pct": 1.92
     },
     {
      "sector": "油電燃氣",
-     "change_pct": 0.92
+     "change_pct": 1.54
     },
     {
-     "sector": "紡織纖維",
-     "change_pct": 0.55
-    },
-    {
-     "sector": "電機機械",
-     "change_pct": 0.44
-    },
-    {
-     "sector": "其他",
-     "change_pct": 0.22
+     "sector": "運動休閒",
+     "change_pct": 0.33
     },
     {
      "sector": "電子通路",
-     "change_pct": 0.2
-    },
-    {
-     "sector": "食品",
-     "change_pct": 0.02
+     "change_pct": 0.19
     },
     {
      "sector": "鋼鐵",
-     "change_pct": -0.05
-    },
-    {
-     "sector": "觀光餐旅",
-     "change_pct": -0.12
-    },
-    {
-     "sector": "貿易百貨",
-     "change_pct": -0.14
-    },
-    {
-     "sector": "電器電纜",
-     "change_pct": -0.17
-    },
-    {
-     "sector": "航運",
-     "change_pct": -0.21
-    },
-    {
-     "sector": "化學",
-     "change_pct": -0.23
-    },
-    {
-     "sector": "造紙",
      "change_pct": -0.27
     },
     {
-     "sector": "橡膠",
-     "change_pct": -0.33
+     "sector": "食品",
+     "change_pct": -0.4
     },
     {
      "sector": "建材營造",
-     "change_pct": -0.59
+     "change_pct": -0.43
     },
     {
      "sector": "綠能環保",
-     "change_pct": -0.76
+     "change_pct": -0.52
+    },
+    {
+     "sector": "觀光餐旅",
+     "change_pct": -0.67
     },
     {
      "sector": "水泥",
-     "change_pct": -0.86
+     "change_pct": -0.73
     },
     {
-     "sector": "光電",
+     "sector": "貿易百貨",
+     "change_pct": -0.78
+    },
+    {
+     "sector": "橡膠",
+     "change_pct": -0.92
+    },
+    {
+     "sector": "其他",
+     "change_pct": -0.93
+    },
+    {
+     "sector": "金融保險",
      "change_pct": -1
     },
     {
      "sector": "居家生活",
-     "change_pct": -1.11
+     "change_pct": -1.09
     },
     {
-     "sector": "玻璃陶瓷",
-     "change_pct": -1.67
+     "sector": "紡織纖維",
+     "change_pct": -1.17
     },
     {
-     "sector": "金融保險",
-     "change_pct": -1.67
+     "sector": "汽車",
+     "change_pct": -1.44
     },
     {
-     "sector": "其他電子",
-     "change_pct": -1.73
+     "sector": "電器電纜",
+     "change_pct": -1.48
     },
     {
-     "sector": "電腦及週邊設備",
-     "change_pct": -1.93
+     "sector": "航運",
+     "change_pct": -1.51
     },
     {
-     "sector": "半導體",
-     "change_pct": -2.23
-    },
-    {
-     "sector": "通信網路",
-     "change_pct": -2.61
+     "sector": "造紙",
+     "change_pct": -1.6
     },
     {
      "sector": "塑膠",
-     "change_pct": -4.21
+     "change_pct": -2.42
+    },
+    {
+     "sector": "化學",
+     "change_pct": -2.69
+    },
+    {
+     "sector": "電腦及週邊設備",
+     "change_pct": -2.94
+    },
+    {
+     "sector": "通信網路",
+     "change_pct": -3.57
+    },
+    {
+     "sector": "其他電子",
+     "change_pct": -3.7
+    },
+    {
+     "sector": "半導體",
+     "change_pct": -4.15
+    },
+    {
+     "sector": "電機機械",
+     "change_pct": -4.67
+    },
+    {
+     "sector": "玻璃陶瓷",
+     "change_pct": -5.46
+    },
+    {
+     "sector": "光電",
+     "change_pct": -5.51
     },
     {
      "sector": "電子零組件",
-     "change_pct": -5.08
-    },
-    {
-     "sector": "運動休閒",
-     "change_pct": null
+     "change_pct": -6.96
     }
    ]
   },
   "/api/market/days-count": {
-   "days": 15
+   "days": 16
   },
   "/api/categories": [
    {
