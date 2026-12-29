@@ -380,7 +380,7 @@
    ]
   },
   "/api/market/days-count": {
-   "days": 18
+   "days": 19
   },
   "/api/categories": [
    {
